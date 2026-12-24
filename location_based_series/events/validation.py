@@ -19,6 +19,13 @@ from location_based_series.utils import (
 )
 
 def validate_doc(doc, method):
+    # Cost Center branch mode (chosen in BNS) has its own path; Location mode
+    # below is unchanged and is the only path when BNS is not installed.
+    from location_based_series.branch_compat import is_cost_center_mode, validate_doc_cost_center
+
+    if is_cost_center_mode():
+        return validate_doc_cost_center(doc)
+
     # STEP 1: Check if 'Location' is enabled as an Accounting Dimension
     dim_exists = frappe.db.exists("Accounting Dimension", {
         "document_type": "Location",

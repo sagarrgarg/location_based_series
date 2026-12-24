@@ -44,12 +44,12 @@ required_apps = ["erpnext"]
 
 # include js in doctype views
 doctype_js = {
-    "Sales Invoice": "public/js/sales_invoice.js",
-    "Purchase Invoice": "public/js/purchase_invoice.js", 
-    "Sales Order": "public/js/sales_order.js",
-    "Purchase Order": "public/js/purchase_order.js",
-    "Delivery Note": "public/js/delivery_note.js",
-    "Purchase Receipt": "public/js/purchase_receipt.js"
+    "Sales Invoice": ["public/js/sales_invoice.js", "public/js/branch_mode.js"],
+    "Purchase Invoice": ["public/js/purchase_invoice.js", "public/js/branch_mode.js"], 
+    "Sales Order": ["public/js/sales_order.js", "public/js/branch_mode.js"],
+    "Purchase Order": ["public/js/purchase_order.js", "public/js/branch_mode.js"],
+    "Delivery Note": ["public/js/delivery_note.js", "public/js/branch_mode.js"],
+    "Purchase Receipt": ["public/js/purchase_receipt.js", "public/js/branch_mode.js"]
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -208,9 +208,9 @@ fixtures = [{"doctype": "Custom Field", "filters": [["module" , "in" , ("Locatio
 # override_whitelisted_methods = {
 # 	"frappe.desk.doctype.event.event.get_events": "location_based_series.event.get_events"
 # }
-override_whitelisted_methods = {
-    "posawesome.posawesome.api.posapp.update_invoice": "location_based_series.patches.override_posawesome.update_invoice"
-}
+# The former POS Awesome override (posawesome.posawesome.api.posapp.update_invoice)
+# was removed: that method no longer exists in POS Awesome (the app calls
+# posawesome.posawesome.api.invoices.update_invoice), so the override never ran.
 
 #
 # each overriding function accepts a `data` argument;

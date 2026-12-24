@@ -7,7 +7,10 @@ def custom_autoname(doc, method):
     """Generate location-based document name with fiscal year and sequential numbering."""
     logger = frappe.logger("location_based_series")
 
-    lbs_location_code = doc.lbs_location_code
+    from location_based_series.branch_compat import get_lbs_code
+
+    lbs_location_code = get_lbs_code(doc)
+    doc.lbs_location_code = lbs_location_code
     company = doc.company
     posting_date = getdate(getattr(doc, "posting_date", frappe.utils.nowdate()))
     logger.info(f"[LBS] Posting Date: {posting_date}, Company: {company}, Location Code: {lbs_location_code}")
