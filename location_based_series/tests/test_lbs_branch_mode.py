@@ -261,3 +261,26 @@ class TestCostCenterLedger(BranchModeBase):
 		cn.insert(ignore_permissions=True)
 		self.assertEqual(cn.cost_center, CC_A)
 		self.assertEqual(series_parts(cn.name)[0], f"CDN{CODE_A}{FY_CODE}-")
+
+
+class TestDoctypeScriptsJoinSafely(BranchModeBase):
+	"""Frappe joins every app's doctype_js for a form into one script. A file whose
+	first statement starts with "(" or "[" would be read as a call on the previous
+	app's last expression (e.g. a frappe.ui.form.on(...) with no semicolon), and
+	the whole form fails to load."""
+
+	def test_no_script_starts_with_a_bracket(self):
+		import os
+
+		hooks = frappe.get_hooks("doctype_js", app_name="location_based_series")
+		files = {f for paths in hooks.values() for f in (paths if isinstance(paths, list) else [paths])}
+		for rel in sorted(files):
+			path = frappe.get_app_path("location_based_series", rel)
+			if not os.path.exists(path):
+				continue
+			with open(path) as fh:
+				code = [
+					line.strip() for line in fh if line.strip() and not line.strip().startswith(("//", "/*", "*"))
+				]
+			if code:
+				self.assertFalse(code[0].startswith(("(", "[", "`")), f"{rel} starts with {code[0][:20]!r}")

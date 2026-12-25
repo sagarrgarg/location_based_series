@@ -6,7 +6,7 @@
 // Location is written into the hidden location fields so the existing
 // location-based warehouse filters keep working.
 
-(function () {
+;(function () {
     const BRANCH_DOCTYPES = [
         'Sales Invoice', 'Purchase Invoice', 'Sales Order',
         'Purchase Order', 'Delivery Note', 'Purchase Receipt'
